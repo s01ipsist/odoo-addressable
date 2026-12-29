@@ -18,7 +18,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 MANIFEST="addressable_autocomplete/__manifest__.py"
-SERIES=("17.0" "18.0" "19.0")   # add a new series here — nothing else changes
+SERIES=("17.0" "18.0" "19.0" "20.0")   # add a new series here — nothing else changes
 PUSH="${PUSH:-0}"
 [ "${1:-}" = "--push" ] && PUSH=1
 

@@ -35,11 +35,13 @@ class AddressableController(http.Controller):
             return {"suggestions": []}
 
         params = request.env["ir.config_parameter"].sudo()
-        api_key = params.get_param("addressable_autocomplete.api_key")
-        base_url = params.get_param(
+        # Odoo 20 replaced get_param() with typed getters (get_str(), ...).
+        get_param = params.get_str if hasattr(params, "get_str") else params.get_param
+        api_key = get_param("addressable_autocomplete.api_key")
+        base_url = get_param(
             "addressable_autocomplete.base_url"
         ) or DEFAULT_BASE_URL
-        default_country = params.get_param(
+        default_country = get_param(
             "addressable_autocomplete.default_country"
         ) or "nz"
 

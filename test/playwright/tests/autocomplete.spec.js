@@ -54,8 +54,7 @@ test("street autocomplete fills the address fields", async ({ page }) => {
     await expect(page.locator("[name='country_id'] input")).toHaveValue(
         "New Zealand"
     );
-    // Geo-coordinates are captured onto partner_latitude/longitude and persist
-    // (the fields are in the view, so record.update() saves them). They're
+    // Geo-coordinates are captured onto partner_latitude/longitude. They're
     // read-only, so they render as text rather than <input>.
     await expect(page.locator("[name='partner_latitude']")).toContainText("-36.891356");
     await expect(page.locator("[name='partner_longitude']")).toContainText("174.821423");
@@ -191,4 +190,32 @@ test("Nordic admin fields (municipality/district) are not dropped", async ({ pag
     await expect(page.locator("[name='city'] input")).toHaveValue("Stockholm");
     await expect(page.locator("[name='zip'] input")).toHaveValue("111 51");
     await expect(page.locator("[name='street2'] input")).toHaveValue(/kommun/);
+});
+
+test("address and coordinates survive save and reload", async ({ page }) => {
+    await login(page);
+    const street = await openNewContact(page);
+
+    await page
+        .locator(".o_field_widget[name='name'] input, .o_field_widget[name='name'] textarea")
+        .first()
+        .fill("Persist Co");
+    await street.click();
+    await street.fill("71B Marua");
+    await page.locator(".o_addressable_dropdown .dropdown-item").first().click();
+    await expect(street).toHaveValue("71B Marua Road");
+
+    // Wait for the create to succeed before reloading, so we read stored data.
+    const saved = page.waitForResponse((r) => r.url().includes("/res.partner/web_save"));
+    await page.locator(".o_form_button_save").first().click();
+    expect((await (await saved).json()).error).toBeUndefined();
+    // The save button hides once the form is clean and the URL has the new id.
+    await expect(page.locator(".o_form_button_save:visible")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/\d+(\?|#|$)|[#&]id=\d+/);
+    await page.reload();
+
+    await expect(street).toHaveValue("71B Marua Road");
+    await expect(page.locator("[name='city'] input")).toHaveValue("Auckland");
+    await expect(page.locator("[name='partner_latitude']")).toContainText("-36.891356");
+    await expect(page.locator("[name='partner_longitude']")).toContainText("174.821423");
 });
