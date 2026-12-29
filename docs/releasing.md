@@ -1,6 +1,6 @@
 # Releasing & per-series branches
 
-The Odoo Apps Store wants **one branch per Odoo series** (`17.0`, `18.0`, `19.0`),
+The Odoo Apps Store wants **one branch per Odoo series** (`17.0`, `18.0`, `19.0`, `20.0`),
 each with a manifest `version` prefixed by that series (`17.0.1.0.0`, …). We do
 this with the least maintenance possible.
 
@@ -8,14 +8,14 @@ this with the least maintenance possible.
 
 - **`main` is the only branch you edit.** It holds the whole module with a
   bare `version` (`1.0.0` — the single source of truth for x.y.z).
-- **`17.0` / `18.0` / `19.0` are generated**, never edited by hand. Each is just
+- **`17.0` / `18.0` / `19.0` / `20.0` are generated**, never edited by hand. Each is just
   `main` + the manifest `version` rewritten to `<series>.<x.y.z>`.
 - They are **force-pushed** from main, so treat them as build artifacts.
 
 This works because the code is genuinely cross-version: version differences are
 handled at **runtime** (`session.server_version_info` in the widget, Odoo's
 auto-prefixing of the bare manifest version), not by forking the code. The e2e
-suite proves one codebase runs on 17/18/19.
+suite proves one codebase runs on 17/18/19/20.
 
 ## How it stays in sync — automatically
 
@@ -27,7 +27,7 @@ regenerates + force-pushes the series branches via `tools/release.sh`. So:
 To do it by hand (or from a machine):
 
 ```bash
-tools/release.sh          # update local 17.0/18.0/19.0 branches
+tools/release.sh          # update local series branches
 tools/release.sh --push   # …and force-push them
 ```
 
@@ -62,13 +62,13 @@ Complementary signals worth a human glance:
 - Optionally, a Docker-tag tracker (e.g. Renovate watching `library/odoo`) can
   open PRs when new tags land.
 
-## Adding a new Odoo series (e.g. 20.0)
+## Adding a new Odoo series (e.g. 21.0)
 
-1. Add `"20"` to the matrix in `.github/workflows/e2e.yml` and run
-   `test/run.sh 20` — fix anything it surfaces (prefer **runtime** detection on
+1. Add `"21"` to the matrix in `.github/workflows/e2e.yml` and run
+   `test/run.sh 21` — fix anything it surfaces (prefer **runtime** detection on
    main over a branch fork; see below).
-2. Add `"20.0"` to `SERIES` in `tools/release.sh`.
-3. Push `main`. The `20.0` branch is created automatically.
+2. Add `"21.0"` to `SERIES` in `tools/release.sh`.
+3. Push `main`. The `21.0` branch is created automatically.
 
 That's it — two one-line edits (the version-watch picks up the new max
 automatically).

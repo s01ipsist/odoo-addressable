@@ -8,7 +8,7 @@ A free, open-source **Odoo module** (Python + OWL JS) that adds address
 autocomplete to the contact **Street** field, backed by the Addressable API
 (`addressable.dev`). Published on the **Odoo Apps Store**. It's a connector — it
 requires an Addressable API key (free tier available); the address data comes
-from the API. **One codebase runs on Odoo 17.0, 18.0 and 19.0.**
+from the API. **One codebase runs on Odoo 17.0, 18.0, 19.0 and 20.0.**
 
 The module lives in `addressable_autocomplete/`.
 
@@ -16,7 +16,7 @@ The module lives in `addressable_autocomplete/`.
 
 ```bash
 cd test && ./run.sh              # e2e suite on Odoo 17 (default)
-cd test && ./run.sh 18           # …on 18 (or 19)
+cd test && ./run.sh 18           # …on 18 (or 19, 20)
 cd test && ./capture-screenshots.sh 17   # regenerate listing screenshots
 tools/gen-listing-assets.sh      # regenerate icon + banner from the brand SVG
 tools/release.sh [--push]        # regenerate per-series branches (usually automatic)
@@ -43,7 +43,7 @@ Asset scripts need `rsvg-convert` (librsvg) + ImageMagick (`magick`).
 
 - **Develop on `main` only.** The manifest `version` is a bare `x.y.z` (single
   source of truth).
-- `17.0` / `18.0` / `19.0` are **generated** from `main` (version-prefixed) and
+- `17.0` / `18.0` / `19.0` / `20.0` are **generated** from `main` (version-prefixed) and
   force-pushed by CI (`.github/workflows/release-branches.yml`). **Never edit a
   series branch by hand** — changes are lost on the next regenerate.
 - **Cut a release:** bump `version`, move `CHANGELOG.md` `[Unreleased]` → the new
@@ -57,11 +57,14 @@ Asset scripts need `rsvg-convert` (librsvg) + ImageMagick (`magick`).
 - **Handle version differences at runtime, not by forking branches.** Existing
   cases: many2one value shape (`[id, name]` on 17/18 vs `{id, display_name}` on
   19), and using `fetch` instead of the `rpc` service (its import moved in 18).
-  Detect via `session.server_version_info`.
+  Detect via `session.server_version_info`. Odoo 20: `ir.config_parameter` has
+  `get_str`/`set_str` instead of `get_param`/`set_param`, and OWL 3 has `proxy`
+  instead of `useState` and needs explicit `this.` in templates (loop vars bare).
 - **Coerce `lat`/`lon` to float** — the API returns them as strings.
 - **Do not trim the query** — trailing whitespace is significant to look-ahead.
 - **A field must be in the form view for `record.update()` to persist it** — that's
-  why the geo fields are added to `res_partner_views.xml`.
+  why the geo fields are added to `res_partner_views.xml`. Read-only fields also
+  need `force_save="1"`, or the web client drops them on save.
 - **Listing `static/description/index.html` must be ASCII** (the store mis-decodes
   UTF-8 → mojibake; use HTML entities). The **icon must be opaque** (a transparent
   grayscale+alpha PNG renders as a black box on the store).

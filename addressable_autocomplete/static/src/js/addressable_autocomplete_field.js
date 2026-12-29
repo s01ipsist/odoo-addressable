@@ -3,11 +3,15 @@
 import { registry } from "@web/core/registry";
 import { CharField, charField } from "@web/views/fields/char/char_field";
 import { session } from "@web/session";
-import { useState } from "@odoo/owl";
+import * as owl from "@odoo/owl";
 
 const DEBOUNCE_MS = 300; // wait for typing to pause before querying
 const MIN_QUERY_LENGTH = 3; // don't query on 1-2 chars (noise, cost)
 const MAX_CACHE_ENTRIES = 50; // cap the per-session result cache
+
+// Odoo 20 ships OWL 3, which replaced useState() with proxy(). Look it up on the
+// namespace so the missing one is simply undefined on either version.
+const reactiveState = owl.useState || owl.proxy;
 
 // Unique id source for ARIA wiring (combobox <-> listbox <-> options).
 let uidSeq = 0;
@@ -53,7 +57,7 @@ export class AddressableAutocompleteField extends CharField {
 
     setup() {
         super.setup();
-        this.state = useState({
+        this.state = reactiveState({
             suggestions: [],
             open: false,
             loading: false,

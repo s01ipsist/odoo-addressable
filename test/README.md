@@ -10,9 +10,10 @@ cd test
 ./run.sh          # Odoo 17 (default)
 ./run.sh 18       # Odoo 18
 ./run.sh 19       # Odoo 19
+./run.sh 20       # Odoo 20
 ```
 
-Covers the on-premise series under standard support (17, 18, 19).
+Covers the on-premise series under standard support (17, 18, 19, 20).
 
 Requires Docker (with Compose v2). No host Node or Python needed — everything
 runs in containers.

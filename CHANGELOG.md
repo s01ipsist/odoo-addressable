@@ -11,6 +11,18 @@ with the Odoo series. See [docs/releasing.md](docs/releasing.md).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-29
+
+### Added
+- Support for Odoo 20.0, from the same codebase. Handles the typed
+  `ir.config_parameter` getters that replaced `get_param()`, and OWL 3 (`proxy()`
+  instead of `useState()`, explicit `this.` in templates).
+
+### Fixed
+- Geo-coordinates are now actually saved. `partner_latitude` /
+  `partner_longitude` were filled in on selection but dropped on save, because
+  the web client skips read-only fields unless they set `force_save`.
+
 ## [1.2.0] - 2026-07-03
 
 ### Added
