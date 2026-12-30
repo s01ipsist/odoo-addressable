@@ -5,7 +5,7 @@
     # upload branches are generated from main by tools/release.sh, which
     # prefixes the running series. Bump this to cut a release. See
     # docs/releasing.md.
-    "version": "1.3.1",
+    "version": "18.0.1.3.1",
     "summary": "Address lookup, autocomplete, autofill & verification for "
                "Australia, New Zealand, the United States, Canada, Belgium, "
                "the Nordics & Baltics - a Google Places alternative",
