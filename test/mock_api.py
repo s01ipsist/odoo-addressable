@@ -67,6 +67,16 @@ DATA = {
             "formatted": "Storgatan 12, 111 51 Stockholm",
         }
     ],
+    # Number after street, plus a box number in unit_details.
+    "be": [
+        {
+            "street_number": "16", "unit_details": "bus 3", "street": "Wetstraat",
+            "locality": "Etterbeek", "postcode": "1040",
+            "region": "Brussels", "municipality": "Etterbeek",
+            "lon": "4.369800", "lat": "50.845900",
+            "formatted": "Wetstraat 16 bus 3, 1040 Etterbeek",
+        }
+    ],
 }
 
 

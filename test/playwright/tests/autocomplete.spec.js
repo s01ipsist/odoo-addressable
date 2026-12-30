@@ -179,17 +179,43 @@ test("Nordic admin fields (municipality/district) are not dropped", async ({ pag
     await expect(countryInput).toHaveValue("Sweden");
 
     await street.click();
-    await street.fill("12 Storgatan");
+    await street.fill("Storgatan 12");
     const item = page.locator(".o_addressable_dropdown .dropdown-item").first();
     await expect(item).toBeVisible();
     await item.click();
 
-    await expect(street).toHaveValue("12 Storgatan");
+    // The house number follows the street name, as in the API's `formatted`.
+    await expect(street).toHaveValue("Storgatan 12");
     // locality is the town; municipality is preserved in street2 (not dropped)
     // whether or not Odoo has a matching res.country.state for the district.
     await expect(page.locator("[name='city'] input")).toHaveValue("Stockholm");
     await expect(page.locator("[name='zip'] input")).toHaveValue("111 51");
     await expect(page.locator("[name='street2'] input")).toHaveValue(/kommun/);
+});
+
+test("Belgian address keeps the number after the street and the box in street2", async ({ page }) => {
+    await login(page);
+    const street = await openNewContact(page);
+
+    const countryInput = page.locator("[name='country_id'] input");
+    await countryInput.click();
+    await countryInput.fill("Belgium");
+    await page
+        .locator(".o-autocomplete--dropdown-item", { hasText: "Belgium" })
+        .first()
+        .click();
+    await expect(countryInput).toHaveValue("Belgium");
+
+    await street.click();
+    await street.fill("Wetstraat 16");
+    const item = page.locator(".o_addressable_dropdown .dropdown-item").first();
+    await expect(item).toContainText("Wetstraat 16 bus 3");
+    await item.click();
+
+    await expect(street).toHaveValue("Wetstraat 16");
+    await expect(page.locator("[name='street2'] input")).toHaveValue(/^bus 3/);
+    await expect(page.locator("[name='city'] input")).toHaveValue("Etterbeek");
+    await expect(page.locator("[name='zip'] input")).toHaveValue("1040");
 });
 
 test("address and coordinates survive save and reload", async ({ page }) => {

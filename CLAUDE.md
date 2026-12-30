@@ -72,5 +72,5 @@ Asset scripts need `rsvg-convert` (librsvg) + ImageMagick (`magick`).
 
 ## More docs
 
-`docs/releasing.md` · `docs/country-mapping.md` · `docs/listing-assets.md` ·
+`docs/releasing.md` · `docs/apps-store.md` · `docs/country-mapping.md` · `docs/listing-assets.md` ·
 `docs/odoo-apps-compliance.md` · `CHANGELOG.md`.

@@ -2,11 +2,11 @@
 
 Free, open-source Odoo modules that bring [Addressable](https://www.addressable.dev)
 address autocomplete and verification to Odoo. A privacy-friendly alternative to
-Google Places, with first-class coverage of Australia, New Zealand, Canada and
-the Nordics & Baltics, built on open address data.
+Google Places, with first-class coverage of Australia, New Zealand, the United
+States, Canada, Belgium and the Nordics & Baltics, built on open address data.
 
 📦 **Available on the Odoo App Store:**
-[Addressable Autocomplete](https://apps.odoo.com/apps/modules/19.0/addressable_autocomplete)
+[Addressable Autocomplete](https://apps.odoo.com/apps/modules/20.0/addressable_autocomplete)
 — install it directly from your Odoo instance.
 
 Coverage is field-driven and country-agnostic — see
@@ -83,6 +83,11 @@ See [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog format).
 ## License
 
 LGPL-3. See [LICENSE](LICENSE).
+
+## Apps Store listing
+
+To add a new Odoo series to the store or change the listing text, see
+[docs/apps-store.md](docs/apps-store.md).
 
 ## Listing assets
 

@@ -127,7 +127,7 @@ class AddressableController(http.Controller):
         Mapping is field-name driven, not country-driven, so a new country works
         with no change as long as it reuses these field names.
 
-          street   <- street_number + street
+          street   <- street_number + street, in the order `formatted` uses
           street2  <- unit_details + building_name + suburb + leftover admin
           city     <- city, else locality (the town)
           suburb   <- locality when a distinct `city` field is also present
@@ -140,7 +140,14 @@ class AddressableController(http.Controller):
 
         street_number = val("street_number")
         street_name = val("street")
-        street = " ".join(p for p in [street_number, street_name] if p).strip()
+        street_parts = [p for p in [street_number, street_name] if p]
+        # Much of Europe writes the number last ("Storgatan 12"). `formatted` is
+        # already in the local order, so follow it rather than list countries.
+        if street_number and street_name and val("formatted").startswith(
+            f"{street_name} {street_number}"
+        ):
+            street_parts.reverse()
+        street = " ".join(street_parts)
 
         # NZ/US have both `locality` (suburb) and `city` (town); AU, CA and the
         # Nordics/Baltics only have `locality`, which IS the town. So the town
