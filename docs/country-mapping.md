@@ -15,7 +15,7 @@ with no code change *as long as it reuses the known field names below*.
 
 | Odoo field | Sourced from | Notes |
 | --- | --- | --- |
-| `street` | `street_number` + `street` | |
+| `street` | `street_number` + `street` | number goes last where `formatted` starts "street number" (Nordics, Baltics, BE) |
 | `street2` | `unit_details`, `building_name`, suburb, + leftover admin | see below |
 | `city` | `city`, else `locality` | `locality` is the town where there's no `city` |
 | (suburb) | `locality` when a distinct `city` also exists | → `street2` (Odoo has no suburb field) |
@@ -33,20 +33,18 @@ ships no states for that country), they all go to `street2` — lossless.
 
 ## Current coverage (live API, verified against openapi.yml)
 
-Supported: **AU, CA, DK, EE, FI, FO, GL, IS, NO, NZ, SE**.
-(`LT`, `LV`, `US` exist in the API codebase but are not in the published spec.)
+Supported: **AU, BE, CA, DK, EE, FI, FO, GL, IS, LT, LV, NO, NZ, SE, US**.
 
 | Country | Fields returned | Fully mapped? |
 | --- | --- | --- |
 | NZ | street_number, street, locality, city, region, postcode, meshblock, lon, lat, formatted | ✅ (suburb→street2) |
 | AU | building_name, unit_details, street_number, street, locality, region, postcode, meshblock, lon, lat, formatted | ✅ (unit/building→street2) |
 | CA | street_number, street, locality, region, postcode, lon, lat, formatted | ✅ |
-| DK, FO, GL, IS, NO | street_number, street, locality, postcode, region, municipality, lon, lat, formatted | ✅ region→state; municipality→street2 |
+| BE | unit_details, street_number, street, locality, postcode, region, municipality, lon, lat, formatted | ✅ unit→street2; region→state (if present); municipality→street2 |
+| DK, FO, GL, IS, LT, LV, NO | street_number, street, locality, postcode, region, municipality, lon, lat, formatted | ✅ region→state; municipality→street2 |
 | EE, SE | street_number, street, locality, postcode, district, municipality, lon, lat, formatted | ✅ district→state (if present); municipality→street2 |
 | FI | street_number, street, locality, postcode, municipality, lon, lat, formatted | ✅ municipality→state or street2 |
-| US* | street_number, street, locality, city, region, postcode, lon, lat, formatted | ✅ (like NZ) |
-
-\* not in the published spec yet.
+| US | street_number, street, locality, city, region, postcode, lon, lat, formatted | ✅ (like NZ) |
 
 > Whether `state_id` actually populates depends on Odoo shipping
 > `res.country.state` records for that country. Where it doesn't, the admin

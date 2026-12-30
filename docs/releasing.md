@@ -38,7 +38,7 @@ tools/release.sh --push   # …and force-push them
    semver (increase on any DB-schema change).
 3. Push `main`. The branches regenerate as `17.0.<x.y.z>`, etc.
 4. In the Apps Store, each series listing points at the repo + its branch and
-   picks up the new version.
+   picks up the new version. See [apps-store.md](apps-store.md).
 
 ## Monitoring for new Odoo versions
 
@@ -69,9 +69,10 @@ Complementary signals worth a human glance:
    main over a branch fork; see below).
 2. Add `"21.0"` to `SERIES` in `tools/release.sh`.
 3. Push `main`. The `21.0` branch is created automatically.
+4. Register the new branch on the Apps Store: see
+   [apps-store.md](apps-store.md#add-a-new-odoo-series).
 
-That's it — two one-line edits (the version-watch picks up the new max
-automatically).
+The version-watch picks up the new max automatically.
 
 ## If a series ever needs different *code*
 

@@ -5,10 +5,10 @@
     # upload branches are generated from main by tools/release.sh, which
     # prefixes the running series. Bump this to cut a release. See
     # docs/releasing.md.
-    "version": "1.3.0",
+    "version": "1.3.1",
     "summary": "Address lookup, autocomplete, autofill & verification for "
-               "Australia, New Zealand, Canada, the Nordics & Baltics - a "
-               "Google Places alternative",
+               "Australia, New Zealand, the United States, Canada, Belgium, "
+               "the Nordics & Baltics - a Google Places alternative",
     "description": """
 Address Lookup & Autocomplete
 =============================
@@ -26,8 +26,9 @@ other paid address-lookup services, built on open address data.
 Coverage
 --------
 
-Australia, New Zealand, Canada, Denmark, Sweden, Norway, Finland, Iceland,
-Estonia, the Faroe Islands and Greenland - with more countries added over time.
+Australia, New Zealand, the United States, Canada, Belgium, Denmark, Sweden,
+Norway, Finland, Iceland, the Faroe Islands, Greenland, Estonia, Latvia and
+Lithuania - with more countries added over time.
 
 Requirements
 ------------

@@ -11,6 +11,17 @@ with the Odoo series. See [docs/releasing.md](docs/releasing.md).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-30
+
+### Fixed
+- The house number now goes after the street name where that is the local
+  convention (the Nordics, Baltics and Belgium): "Storgatan 12", not
+  "12 Storgatan".
+
+### Changed
+- Listing: coverage now includes the United States, Belgium, Latvia and
+  Lithuania, and the privacy policy link points to its own page.
+
 ## [1.3.0] - 2026-12-29
 
 ### Added
