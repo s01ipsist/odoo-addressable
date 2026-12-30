@@ -22,8 +22,7 @@ the repo URL plus that series' generated branch.
    ssh://git@github.com/s01ipsist/odoo-addressable.git#21.0
    ```
 
-   Match the format of the entries already there. Odoo wants the SSH URL even
-   though this repo is public. (A private repo would also need to give GitHub
+   Odoo wants the SSH URL even though this repo is public. (A private repo would also need to give GitHub
    user `online-odoo` read access.)
 4. Open the listing for the new series and check the version, description and
    images.
@@ -49,9 +48,9 @@ Then:
 
 1. Merge to `main`. CI regenerates every series branch, so all listings get the
    change.
-2. The store shows it after it next scans the repo. If a listing stays out of
-   date, check its entry in the dashboard for scan errors. A manifest error can
-   unpublish the module.
+2. In the dashboard, use the manual scan button on each series' entry. The store
+   may also rescan by itself, but we don't know how often, so don't wait for it.
+   Check for scan errors: a manifest error can unpublish the module.
 3. Check the live page for each series.
 
 ### When the API adds a country
